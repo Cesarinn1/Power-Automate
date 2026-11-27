@@ -1,10 +1,3 @@
-"""
-Emisor de eventos del CRM hacia Power Automate.
-
-Camino A (premium):  POST al webhook HTTP de Power Automate con firma HMAC.
-Camino B (estándar): escribe el evento como fila en un archivo Excel local
-                     que debe estar en OneDrive para que el flujo lo detecte.
-"""
 import hashlib
 import hmac
 import json
@@ -24,7 +17,6 @@ WEBHOOK_URL = os.getenv("POWER_AUTOMATE_WEBHOOK_URL", "")
 HMAC_SECRET = os.getenv("CRM_HMAC_SECRET", "secreto-no-configurado")
 EXCEL_PATH = os.getenv("EXCEL_EVENTOS_PATH", "crm_eventos.xlsx")
 
-# Columnas del Excel — Power Automate usa estos nombres como claves en triggerBody()
 COLUMNAS_EXCEL = [
     "evento_id",
     "tipo",
@@ -45,7 +37,7 @@ COLUMNAS_EXCEL = [
 ]
 
 MAX_REINTENTOS = 3
-BACKOFF_BASE = 2  # segundos; espera: 2, 4, 8
+BACKOFF_BASE = 2
 
 
 def _firma_hmac(body_bytes: bytes) -> str:
@@ -56,10 +48,6 @@ def _firma_hmac(body_bytes: bytes) -> str:
 
 
 def enviar_webhook(evento: Evento) -> dict:
-    """
-    Camino A: POST al webhook de Power Automate con reintentos exponenciales.
-    Devuelve dict con resultado, intentos y código HTTP final.
-    """
     if not WEBHOOK_URL:
         raise EnvironmentError(
             "POWER_AUTOMATE_WEBHOOK_URL no está configurada en .env"
@@ -106,11 +94,6 @@ def enviar_webhook(evento: Evento) -> dict:
 
 
 def escribir_excel(evento: Evento) -> dict:
-    """
-    Camino B: agrega el evento como fila al Excel en EXCEL_PATH.
-    Si el archivo no existe lo crea con encabezados.
-    El archivo debe estar en la carpeta de OneDrive sincronizada.
-    """
     try:
         from openpyxl import load_workbook, Workbook
     except ImportError:
@@ -158,9 +141,6 @@ def escribir_excel(evento: Evento) -> dict:
 
 
 def emitir(evento: Evento, camino: str = "A") -> dict:
-    """
-    Punto de entrada único. camino='A' usa webhook; camino='B' usa Excel.
-    """
     if camino.upper() == "A":
         return enviar_webhook(evento)
     elif camino.upper() == "B":

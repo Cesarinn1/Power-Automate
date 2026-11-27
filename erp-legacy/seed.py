@@ -1,7 +1,3 @@
-"""
-Inicializa la base de datos con el usuario de prueba y pedidos de ejemplo.
-Ejecutar una sola vez: python seed.py
-"""
 import hashlib
 import os
 

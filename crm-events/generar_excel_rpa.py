@@ -1,7 +1,3 @@
-"""
-Genera pedidos_rpa.xlsx con filas de prueba listas para el flujo RPA.
-Uso: python generar_excel_rpa.py [--ruta RUTA_DESTINO]
-"""
 import argparse
 from pathlib import Path
 

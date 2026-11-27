@@ -41,8 +41,6 @@ class EstatusFactura(str, Enum):
     cancelada = "cancelada"
 
 
-# --- Clientes ---
-
 class ClienteCreate(BaseModel):
     rfc: str = Field(..., description="RFC con homoclave, personas morales (12 car.) o físicas (13 car.)")
     razon_social: str = Field(..., min_length=2, max_length=200)
@@ -73,8 +71,6 @@ class ClienteResponse(BaseModel):
 
     model_config = {"from_attributes": True}
 
-
-# --- Pedidos ---
 
 class PedidoCreate(BaseModel):
     cliente_rfc: str = Field(..., description="RFC del cliente ya registrado en el ERP")
@@ -133,8 +129,6 @@ class PedidoResponse(BaseModel):
     model_config = {"from_attributes": True}
 
 
-# --- Facturas ---
-
 class FacturaBorradorCreate(BaseModel):
     pedido_folio: str = Field(..., description="Folio del pedido al que se liga la factura")
 
@@ -151,8 +145,6 @@ class FacturaResponse(BaseModel):
 
     model_config = {"from_attributes": True}
 
-
-# --- Log ---
 
 class LogEntry(BaseModel):
     id: int

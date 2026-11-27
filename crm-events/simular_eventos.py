@@ -1,11 +1,3 @@
-"""
-Genera eventos realistas para la demo de Power Automate.
-Uso:
-    python simular_eventos.py                      # imprime en pantalla, Camino A
-    python simular_eventos.py --camino B           # escribe en Excel
-    python simular_eventos.py --tipo oportunidad.ganada
-    python simular_eventos.py --todos              # un evento de cada tipo
-"""
 import argparse
 import json
 import random
