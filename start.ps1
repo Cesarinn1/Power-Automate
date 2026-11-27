@@ -14,7 +14,7 @@ function Verificar-Env {
     $env_path = Join-Path $Directorio ".env"
     $example_path = Join-Path $Directorio ".env.example"
     if (-not (Test-Path $env_path)) {
-        Write-Host "  [AVISO] $Nombre: no existe .env, copiando desde .env.example..." -ForegroundColor Yellow
+        Write-Host "  [AVISO] ${Nombre}: no existe .env, copiando desde .env.example..." -ForegroundColor Yellow
         Copy-Item $example_path $env_path
         Write-Host "  Edita $env_path antes de continuar." -ForegroundColor Yellow
     }
