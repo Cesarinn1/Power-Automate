@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Pedido {{ pedido['folio'] }}{% endblock %}
+
+{% block content %}
+<div class="panel" style="max-width:520px">
+  <div class="panel-title">Detalle de Pedido</div>
+
+  <table class="form-table" style="width:100%">
+    <tr>
+      <td class="label">Folio:</td>
+      <td><strong>{{ pedido['folio'] }}</strong></td>
+    </tr>
+    <tr>
+      <td class="label">Estatus:</td>
+      <td><strong>{{ pedido['estatus'] }}</strong></td>
+    </tr>
+    <tr><td colspan="2"><hr style="border:1px solid #c0c0c0"></td></tr>
+    <tr>
+      <td class="label">Cliente:</td>
+      <td>{{ pedido['cliente'] }}</td>
+    </tr>
+    <tr>
+      <td class="label">RFC:</td>
+      <td>{{ pedido['rfc_cliente'] }}</td>
+    </tr>
+    <tr>
+      <td class="label">Tipo de Servicio:</td>
+      <td>{{ pedido['tipo_servicio'] }}</td>
+    </tr>
+    <tr>
+      <td class="label">Origen:</td>
+      <td>{{ pedido['origen'] }}</td>
+    </tr>
+    <tr>
+      <td class="label">Destino:</td>
+      <td>{{ pedido['destino'] }}</td>
+    </tr>
+    <tr>
+      <td class="label">Incoterm:</td>
+      <td>{{ pedido['incoterm'] }}</td>
+    </tr>
+    <tr>
+      <td class="label">Monto:</td>
+      <td>{{ "%.2f"|format(pedido['monto']) }} {{ pedido['moneda'] }}</td>
+    </tr>
+    <tr><td colspan="2"><hr style="border:1px solid #c0c0c0"></td></tr>
+    <tr>
+      <td class="label">Capturado por:</td>
+      <td>{{ pedido['capturado_por'] }}</td>
+    </tr>
+    <tr>
+      <td class="label">Fecha de captura:</td>
+      <td>{{ pedido['fecha_captura'] }}</td>
+    </tr>
+  </table>
+
+  <div style="margin-top:12px">
+    <a href="/pedidos"><input type="button" value="&lt; Regresar a Lista"></a>
+  </div>
+</div>
+{% endblock %}
+
+{% block statusbar %}Detalle de Pedido | {{ pedido['folio'] }}{% endblock %}

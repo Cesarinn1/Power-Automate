@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Lista de Pedidos{% endblock %}
+
+{% block content %}
+<div class="panel">
+  <div class="panel-title">Lista de Pedidos &mdash; Todos los registros</div>
+
+  <table width="100%" style="margin-bottom:6px">
+    <tr>
+      <td style="font-size:11px">
+        Total de registros: <strong>{{ pedidos|length }}</strong>
+      </td>
+      <td align="right">
+        <a href="/pedidos/nuevo">
+          <input type="button" value="+ Nuevo Pedido">
+        </a>
+      </td>
+    </tr>
+  </table>
+
+  {% if pedidos %}
+  <table class="grid">
+    <thead>
+      <tr>
+        <th>Folio</th>
+        <th>Cliente</th>
+        <th>RFC</th>
+        <th>Servicio</th>
+        <th>Origen</th>
+        <th>Destino</th>
+        <th>Incoterm</th>
+        <th>Monto</th>
+        <th>Moneda</th>
+        <th>Estatus</th>
+        <th>Capturado por</th>
+        <th>Fecha</th>
+        <th>&nbsp;</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for p in pedidos %}
+      <tr>
+        <td><strong>{{ p['folio'] }}</strong></td>
+        <td>{{ p['cliente'] }}</td>
+        <td>{{ p['rfc_cliente'] }}</td>
+        <td>{{ p['tipo_servicio'] }}</td>
+        <td>{{ p['origen'] }}</td>
+        <td>{{ p['destino'] }}</td>
+        <td>{{ p['incoterm'] }}</td>
+        <td align="right">{{ "%.2f"|format(p['monto']) }}</td>
+        <td>{{ p['moneda'] }}</td>
+        <td>{{ p['estatus'] }}</td>
+        <td>{{ p['capturado_por'] }}</td>
+        <td>{{ p['fecha_captura'] }}</td>
+        <td><a href="/pedidos/{{ p['folio'] }}">Ver</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p style="font-size:11px;color:#808080">No hay pedidos registrados.</p>
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block statusbar %}Lista de Pedidos | {{ pedidos|length }} registro(s){% endblock %}

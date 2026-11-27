@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block title %}Nuevo Pedido{% endblock %}
+
+{% block content %}
+<div class="panel" style="max-width:580px">
+  <div class="panel-title">Captura de Pedido &mdash; Nuevo Registro</div>
+
+  {% if folio_generado %}
+  <div class="success-box">
+    <strong>Pedido registrado correctamente.</strong><br>
+    Folio asignado: <strong id="folio-resultado">{{ folio_generado }}</strong>
+    &nbsp;&mdash;&nbsp; <a href="/pedidos/{{ folio_generado }}">Ver detalle</a>
+    &nbsp;|&nbsp; <a href="/pedidos/nuevo">Capturar otro</a>
+  </div>
+  {% endif %}
+
+  {% if errores %}
+  <div class="error-box">
+    <strong>Corrija los siguientes errores:</strong>
+    <ul style="margin:4px 0 0 16px;padding:0">
+      {% for e in errores %}<li>{{ e }}</li>{% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+
+  {% if not folio_generado %}
+  <form method="POST" action="/pedidos/nuevo" id="form-pedido">
+    <table class="form-table">
+      <tr>
+        <td class="label">Cliente: *</td>
+        <td>
+          <input type="text" name="cliente" id="campo-cliente"
+                 value="{{ form.get('cliente', '') }}" maxlength="200" size="40">
+        </td>
+      </tr>
+      <tr>
+        <td class="label">RFC Cliente: *</td>
+        <td>
+          <input type="text" name="rfc_cliente" id="campo-rfc"
+                 value="{{ form.get('rfc_cliente', '') }}" maxlength="13" size="15">
+          <span style="font-size:10px;color:#808080">(sin guiones)</span>
+        </td>
+      </tr>
+      <tr>
+        <td class="label">Tipo de Servicio: *</td>
+        <td>
+          <select name="tipo_servicio" id="campo-tipo-servicio">
+            <option value="">-- Seleccione --</option>
+            {% for op in ['Maritimo', 'Aereo', 'Terrestre'] %}
+            <option value="{{ op }}"
+              {% if form.get('tipo_servicio') == op %}selected{% endif %}>
+              {{ op }}
+            </option>
+            {% endfor %}
+          </select>
+        </td>
+      </tr>
+      <tr>
+        <td class="label">Origen: *</td>
+        <td>
+          <input type="text" name="origen" id="campo-origen"
+                 value="{{ form.get('origen', '') }}" maxlength="200" size="40">
+        </td>
+      </tr>
+      <tr>
+        <td class="label">Destino: *</td>
+        <td>
+          <input type="text" name="destino" id="campo-destino"
+                 value="{{ form.get('destino', '') }}" maxlength="200" size="40">
+        </td>
+      </tr>
+      <tr>
+        <td class="label">Incoterm: *</td>
+        <td>
+          <select name="incoterm" id="campo-incoterm">
+            <option value="">-- Seleccione --</option>
+            {% for inc in ['EXW','FCA','FAS','FOB','CFR','CIF','CPT','CIP','DAP','DPU','DDP'] %}
+            <option value="{{ inc }}"
+              {% if form.get('incoterm') == inc %}selected{% endif %}>
+              {{ inc }}
+            </option>
+            {% endfor %}
+          </select>
+        </td>
+      </tr>
+      <tr>
+        <td class="label">Monto: *</td>
+        <td>
+          <input type="text" name="monto" id="campo-monto"
+                 value="{{ form.get('monto', '') }}" maxlength="20" size="15">
+        </td>
+      </tr>
+      <tr>
+        <td class="label">Moneda:</td>
+        <td>
+          <select name="moneda" id="campo-moneda">
+            {% for m in ['MXN', 'USD'] %}
+            <option value="{{ m }}"
+              {% if form.get('moneda', 'MXN') == m %}selected{% endif %}>
+              {{ m }}
+            </option>
+            {% endfor %}
+          </select>
+        </td>
+      </tr>
+      <tr>
+        <td></td>
+        <td style="padding-top:10px">
+          <input type="submit" value="Guardar Pedido" id="btn-guardar">
+          &nbsp;
+          <a href="/pedidos"><input type="button" value="Cancelar"></a>
+        </td>
+      </tr>
+    </table>
+  </form>
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block statusbar %}Captura de Pedido | Campos marcados con * son obligatorios{% endblock %}
